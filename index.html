@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeAudit-AI | Autoría, Errores y Malas Prácticas en el Código de IA</title>
+    <title>CodeAudit-AI | Informe de Auditoría de Código, Detección de IA, Errores y Malas Prácticas</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -23,7 +23,7 @@
     <div id="reading-progress"></div>
 
     <!-- Navegación Superior -->
-    <header class="sticky top-0 z-50 bg-[#FAFAF8]/90 backdrop-blur-md border-b border-slate-200">
+    <header class="sticky top-0 z-50 bg-[#FAFAF8]/95 backdrop-blur-md border-b border-slate-200">
         <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-3">
                 <span class="font-mono text-xs font-bold bg-slate-900 text-white px-2.5 py-1 rounded">CA</span>
@@ -31,13 +31,15 @@
                 <span class="text-xs text-slate-400 hidden sm:inline">| UNI · SI806U</span>
             </div>
             
-            <nav class="hidden md:flex items-center space-x-6 text-xs font-medium text-slate-600">
-                <a href="#problema" class="hover:text-blue-600 transition-colors">El problema</a>
-                <a href="#criterio" class="hover:text-blue-600 transition-colors">Criterio de análisis</a>
-                <a href="#propuesta" class="hover:text-blue-600 transition-colors">La solución</a>
-                <a href="#arquitectura" class="hover:text-blue-600 transition-colors">Estructura</a>
-                <a href="#formula" class="hover:text-blue-600 transition-colors">Métricas</a>
-                <a href="#playground" class="hover:text-blue-600 transition-colors font-semibold text-blue-600">Pruébalo en vivo</a>
+            <nav class="hidden md:flex items-center space-x-5 text-xs font-medium text-slate-600">
+                <a href="#objetivos" class="hover:text-blue-600 transition-colors">Objetivos</a>
+                <a href="#pilar1-ia" class="hover:text-blue-600 transition-colors">1. ¿Es IA?</a>
+                <a href="#pilar2-errores" class="hover:text-blue-600 transition-colors">2. Errores reales</a>
+                <a href="#pilar3-malas-practicas" class="hover:text-blue-600 transition-colors">3. Malas prácticas</a>
+                <a href="#arquitectura" class="hover:text-blue-600 transition-colors">Arquitectura</a>
+                <a href="#formula" class="hover:text-blue-600 transition-colors">Fórmula</a>
+                <a href="#pruebas-qa" class="hover:text-blue-600 transition-colors">Matriz QA</a>
+                <a href="#playground" class="hover:text-blue-600 transition-colors font-semibold text-blue-600">Pruébalo</a>
             </nav>
 
             <div class="flex items-center space-x-3">
@@ -46,7 +48,7 @@
                     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                         <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
                     </svg>
-                    <span>Ver en GitHub</span>
+                    <span>GitHub</span>
                 </a>
             </div>
         </div>
@@ -73,7 +75,7 @@
             </h1>
 
             <p class="text-lg sm:text-xl text-slate-600 leading-relaxed font-normal mb-8">
-                Una herramienta de análisis estático y heurísticas de autoría para responder esas tres preguntas con evidencia comprobable. Explicamos cómo distinguir patrones de modelos de lenguaje, detectar fallos reales que romperán la ejecución y corregir las malas prácticas que vuelven el código difícil de mantener.
+                Informe técnico y presentación del sistema <strong>CodeAudit-AI</strong>: una solución de auditoría estática diseñada para resolver los tres requerimientos fundamentales de evaluación de software: determinar la probabilidad de autoría por inteligencia artificial, detectar errores reales de compilación y ejecución con evidencia demostrable, y diagnosticar malas prácticas de programación y seguridad que amenazan el mantenimiento del código.
             </p>
 
             <!-- Metadatos formales del curso -->
@@ -92,256 +94,521 @@
                 </div>
                 <div>
                     <span class="block uppercase tracking-wider text-slate-400 font-semibold mb-1">Institución / Fecha</span>
-                    <span class="font-medium text-slate-800 text-sm">Universidad Nacional de Ingeniería · Noviembre 2026</span>
+                    <span class="font-medium text-slate-800 text-sm">Universidad Nacional de Ingeniería (UNI) · Noviembre 2026</span>
                 </div>
             </div>
 
             <div class="flex items-center justify-between text-xs text-slate-500 mt-3 pt-1">
-                <span>Tiempo de lectura: ~10 minutos</span>
-                <span>Herramienta de ejecución 100% local y segura</span>
+                <span>Tiempo de lectura técnica: ~14 minutos</span>
+                <span>Auditoría estática local sin conexión obligatoria</span>
             </div>
         </header>
 
-        <!-- SECCIÓN 1: EL PROBLEMA -->
-        <section id="problema" class="mb-16">
+        <!-- SECCIÓN 0: PLANTEAMIENTO Y OBJETIVOS DEL CURSO -->
+        <section id="objetivos" class="mb-16">
             <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4 flex items-center">
-                <span class="text-blue-600 mr-3">01.</span> El código que funciona hoy pero cuesta mañana
+                <span class="text-blue-600 mr-3">00.</span> Planteamiento: Los 3 requerimientos del laboratorio
             </h2>
             <p class="text-slate-700 text-base leading-relaxed mb-4">
-                Cuando le pides a ChatGPT, Claude o Copilot que resuelva una tarea de programación, casi siempre entrega una respuesta que a simple vista parece perfecta: las variables tienen nombres claros, las funciones vienen con comentarios y la lógica parece compilar sin quejarse.
-            </p>
-            <p class="text-slate-700 text-base leading-relaxed mb-6">
-                Sin embargo, cuando revisas con lupa o llevas ese código a un entorno real, empiezan a notarse vicios típicos que la IA suele arrastrar al generar código de forma probabilística:
+                En el curso de <strong>Desarrollo Adaptativo e Integración de Software (SI806U)</strong>, el profesor Carlos Alberto Janjachi Toribio planteó el desafío de diseñar e implementar un sistema capaz de evaluar programas de software respondiendo de forma objetiva a tres interrogantes críticas:
             </p>
 
-            <!-- Grid de síntomas directos -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-                <div class="academic-card p-5">
-                    <div class="text-red-500 font-mono font-bold text-lg mb-2">01 / Variables y Scopes</div>
-                    <h3 class="font-bold text-slate-900 text-sm mb-1">Librerías no importadas</h3>
+            <!-- 3 Requerimientos clave -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+                <div class="academic-card p-5 border-t-4 border-t-purple-500">
+                    <span class="text-xs font-mono font-bold text-purple-700 uppercase block mb-1">Requerimiento 1</span>
+                    <h3 class="font-bold text-slate-900 text-base mb-2">Identificar si el código fue generado con IA</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Llama a funciones de <code class="bg-slate-100 px-1">os</code>, <code class="bg-slate-100 px-1">sys</code> o <code class="bg-slate-100 px-1">json</code> asumiendo que ya existen en el archivo. En tiempo de ejecución esto detiene el programa con un <code class="text-red-600">NameError</code>.
+                        Analizar el estilo, la estructura léxica y los patrones repetitivos propios de los Grandes Modelos de Lenguaje (LLMs) como ChatGPT, Claude o Copilot frente a las características naturales del código escrito por desarrolladores humanos.
                     </p>
                 </div>
-                <div class="academic-card p-5">
-                    <div class="text-amber-500 font-mono font-bold text-lg mb-2">02 / Seguridad básica</div>
-                    <h3 class="font-bold text-slate-900 text-sm mb-1">Atajos inseguros (SQLi y eval)</h3>
+
+                <div class="academic-card p-5 border-t-4 border-t-red-500">
+                    <span class="text-xs font-mono font-bold text-red-700 uppercase block mb-1">Requerimiento 2</span>
+                    <h3 class="font-bold text-slate-900 text-base mb-2">Identificar errores en el código fuente</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Usa cadenas formateadas (<code class="bg-slate-100 px-1">f-strings</code>) para armar consultas a la base de datos en lugar de parámetros seguros, o utiliza <code class="bg-slate-100 px-1">eval()</code> para resolver operaciones rápidas.
+                        Detectar fallos que romperán la ejecución del software mediante análisis estático determinista: errores de sintaxis gramatical, variables o módulos utilizados sin ser declarados ni importados (<code class="text-red-600">NameError</code>), y operaciones no válidas como división entre cero.
                     </p>
                 </div>
-                <div class="academic-card p-5">
-                    <div class="text-indigo-500 font-mono font-bold text-lg mb-2">03 / Estructura</div>
-                    <h3 class="font-bold text-slate-900 text-sm mb-1">Anidamiento excesivo</h3>
+
+                <div class="academic-card p-5 border-t-4 border-t-amber-500">
+                    <span class="text-xs font-mono font-bold text-amber-700 uppercase block mb-1">Requerimiento 3</span>
+                    <h3 class="font-bold text-slate-900 text-base mb-2">Identificar malas prácticas y seguridad</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Acumula varios niveles de <code class="bg-slate-100 px-1">if</code> dentro de <code class="bg-slate-100 px-1">if</code> (el conocido anti-patrón de flecha) en lugar de retornar rápido, disparando la complejidad ciclomática de la función.
+                        Medir la mantenibilidad y los riesgos técnicos del software: cálculo formal de la complejidad ciclomática de McCabe, anti-patrones de anidamiento en flecha, violación del principio DRY y vulnerabilidades críticas (SQL Injection, llamadas con <code class="text-amber-700">eval()</code> y credenciales expuestas).
                     </p>
                 </div>
-            </div>
-
-            <div class="callout-warning mb-6">
-                <p class="text-sm text-amber-900 font-medium">
-                    <strong>La idea central:</strong> Que un código no tire error en una prueba rápida no significa que esté bien hecho. El código generado sin supervisión acumula deuda técnica y riesgos de seguridad silenciosos.
-                </p>
-            </div>
-        </section>
-
-        <!-- SECCIÓN 2: CRITERIO DE ANÁLISIS -->
-        <section id="criterio" class="mb-16">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4 flex items-center">
-                <span class="text-blue-600 mr-3">02.</span> El criterio: ¿Qué es comprobable y qué es estimación?
-            </h2>
-            <p class="text-slate-700 text-base leading-relaxed mb-4">
-                Para auditar un programa no se puede juzgar todo con el mismo nivel de certeza. Hay aspectos que son hechos comprobables y otros que solo pueden medirse como probabilidad:
-            </p>
-
-            <!-- Tabla comparativa formal -->
-            <div class="overflow-x-auto mb-8 academic-card">
-                <table class="w-full text-left formal-table">
-                    <thead>
-                        <tr>
-                            <th>Pregunta</th>
-                            <th>Tipo de análisis</th>
-                            <th>Cómo lo verificamos</th>
-                            <th>Certeza</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="font-bold text-slate-900">¿Lo escribió una IA?</td>
-                            <td><span class="badge-tag bg-purple-100 text-purple-800">Probabilístico</span></td>
-                            <td>Heurísticas de estilo: comentarios paso a paso ("Paso 1..."), exceso de docstrings estructurados y falta de notas humanas como <code class="text-xs">#TODO</code>.</td>
-                            <td><strong>Orientativo (%)</strong>. No existe una prueba matemática absoluta.</td>
-                        </tr>
-                        <tr>
-                            <td class="font-bold text-slate-900">¿Tiene errores reales?</td>
-                            <td><span class="badge-tag bg-emerald-100 text-emerald-800">Determinista</span></td>
-                            <td>Árbol de sintaxis abstracta (AST) de Python. Revisamos la tabla de símbolos y variables declaradas antes de ejecutarse.</td>
-                            <td><strong>100% Comprobable</strong>. El fallo tiene línea, columna y motivo exacto.</td>
-                        </tr>
-                        <tr>
-                            <td class="font-bold text-slate-900">¿Tiene malas prácticas?</td>
-                            <td><span class="badge-tag bg-blue-100 text-blue-800">Estático</span></td>
-                            <td>Complejidad ciclomática de McCabe, niveles de anidamiento y patrones de vulnerabilidad (SQLi, eval, credenciales en texto plano).</td>
-                            <td><strong>Verificable</strong> con estándares de la industria.</td>
-                        </tr>
-                    </tbody>
-                </table>
             </div>
 
             <div class="academic-quote mb-6">
-                <p class="text-sm text-blue-900 italic">
-                    «Decir que un código lo hizo una IA debe ser una señal orientativa. Pero señalar un fallo de seguridad o una variable no declarada es una evidencia técnica irrefutable que no admite ambigüedades.»
+                <p class="text-sm text-blue-900 font-medium">
+                    «El objetivo de <strong>CodeAudit-AI</strong> no es simplemente emitir un veredicto binario, sino fundamentar cada hallazgo con <strong>evidencia técnica verificable</strong>: la línea exacta de código, la severidad del riesgo, el impacto técnico en el sistema y una propuesta concreta de corrección.»
                 </p>
             </div>
         </section>
 
-        <!-- SECCIÓN 3: NUESTRA PROPUESTA -->
-        <section id="propuesta" class="mb-16">
+        <!-- SECCIÓN 1: PILAR 1 - ¿LO ESCRIBIÓ UNA IA? -->
+        <section id="pilar1-ia" class="mb-16">
             <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4 flex items-center">
-                <span class="text-blue-600 mr-3">03.</span> La propuesta: CodeAudit-AI
+                <span class="text-blue-600 mr-3">01.</span> Pilar 1: ¿El código fue generado con IA?
             </h2>
             <p class="text-slate-700 text-base leading-relaxed mb-4">
-                Como proyecto práctico para el curso <strong>SI806U Desarrollo Adaptativo e Integración de Software</strong> en la UNI, desarrollamos <strong>CodeAudit-AI</strong>: una herramienta diseñada para auditar archivos de código fuente de forma local, rápida y fundamentada.
+                La identificación de la autoría del código es un problema <strong>probabilístico</strong>. A diferencia de un error sintáctico, ningún modelo de lenguaje deja una firma criptográfica única e inmutable en el texto que genera. Por ello, en lugar de confiar en "detectores de caja negra", <strong>CodeAudit-AI</strong> implementa un <strong>motor heurístico transparente</strong> basado en características estilísticas documentadas.
             </p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                <div class="academic-card p-6 border-l-4 border-l-blue-600">
-                    <h3 class="text-lg font-bold text-slate-900 mb-2">1. Análisis local y seguro</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        El código nunca sale de la máquina del desarrollador. El análisis se realiza inspeccionando la gramática y el árbol sintáctico del lenguaje sin ejecutarlo, evitando cualquier riesgo de inyección o fuga de información sensible.
+            <h3 class="text-lg font-bold text-slate-900 mb-3 mt-6">Criterios Heurísticos de Detección</h3>
+            <div class="space-y-4 mb-6">
+                <div class="p-4 bg-white rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-sm text-purple-900 flex items-center mb-1">
+                        <span class="w-2 h-2 rounded-full bg-purple-600 mr-2"></span>
+                        1. Comentarios explicativos secuenciales ("Paso a paso")
+                    </h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Los LLMs entrenados con RLHF (aprendizaje por refuerzo con retroalimentación humana) tienden sistemáticamente a redactar comentarios formativos para explicar su razonamiento al usuario: frases como <code class="bg-slate-100 px-1"># Step 1: Inicializamos las variables</code>, <code class="bg-slate-100 px-1"># Paso 2: Validamos los datos</code> o <code class="bg-slate-100 px-1"># Finalmente retornamos el resultado</code>. Su presencia recurrente incrementa la probabilidad de IA (+25 a +30 pts).
                     </p>
                 </div>
-                <div class="academic-card p-6 border-l-4 border-l-purple-600">
-                    <h3 class="text-lg font-bold text-slate-900 mb-2">2. Explicación con sugerencia de cambio</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        No basta con señalar qué está mal. Para cada hallazgo, la herramienta explica a qué afecta (mantenibilidad, rendimiento o seguridad) y entrega la corrección concreta sin alterar el objetivo del programa.
+
+                <div class="p-4 bg-white rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-sm text-purple-900 flex items-center mb-1">
+                        <span class="w-2 h-2 rounded-full bg-purple-600 mr-2"></span>
+                        2. Anotaciones de tipo exhaustivas (Over-Typing)
+                    </h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        El código generado por IA suele incluir firmas de funciones hiper-especificadas con <code class="bg-slate-100 px-1">typing.Dict[str, Any]</code>, <code class="bg-slate-100 px-1">Optional[...]</code> y tipos de retorno estrictos en cada función, incluso en scripts o utilidades breves donde un desarrollador humano generalmente omite anotaciones tan verbosas (+20 pts).
+                    </p>
+                </div>
+
+                <div class="p-4 bg-white rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-sm text-purple-900 flex items-center mb-1">
+                        <span class="w-2 h-2 rounded-full bg-purple-600 mr-2"></span>
+                        3. Densidad y estructura canónica de Docstrings
+                    </h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Los modelos generan bloques de documentación con formato estándar (estilo Google o Sphinx) describiendo parámetros (<code class="bg-slate-100 px-1">Args:</code>) y retornos (<code class="bg-slate-100 px-1">Returns:</code>) con proporciones que superan el 20% del total de líneas del archivo (+20 pts).
+                    </p>
+                </div>
+
+                <div class="p-4 bg-emerald-50/70 rounded-xl border border-emerald-200">
+                    <h4 class="font-bold text-sm text-emerald-900 flex items-center mb-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600 mr-2"></span>
+                        4. Marcadores Informales Humanos (Reducción de probabilidad)
+                    </h4>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        El código escrito por personas suele incluir notas de trabajo en progreso, atajos temporales o recordatorios: comentarios como <code class="bg-white px-1"># TODO: corregir después</code>, <code class="bg-white px-1"># FIXME</code>, <code class="bg-white px-1"># hack temporal</code> o <code class="bg-white px-1"># parche para testing</code>. La presencia de estos marcadores reduce drásticamente el puntaje de IA (-25 a -35 pts por cada uno), ya que los LLMs rara vez los emiten a menos que se les pida explícitamente.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Advertencia metodológica -->
+            <div class="callout-warning mb-6">
+                <h4 class="font-bold text-xs uppercase tracking-wider text-amber-900 mb-1">Salvaguarda Metodológica Permanente</h4>
+                <p class="text-xs text-amber-800 leading-relaxed">
+                    «El análisis de procedencia del código es orientativo. No constituye una prueba matemática definitiva de que un programa haya sido generado por IA. Existe la posibilidad de falsos positivos en código humano con documentación rigurosa, y de falsos negativos si el código sintético fue editado manualmente. Por rigor académico, la estimación de IA jamás penaliza el Índice de Calidad Técnica del software.»
+                </p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: PILAR 2 - IDENTIFICACIÓN DE ERRORES REALES -->
+        <section id="pilar2-errores" class="mb-16">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4 flex items-center">
+                <span class="text-blue-600 mr-3">02.</span> Pilar 2: Identificación de Errores Reales en el Código
+            </h2>
+            <p class="text-slate-700 text-base leading-relaxed mb-4">
+                A diferencia de la autoría, los errores de programación son <strong>100% deterministas y comprobables</strong>. Un error no depende de la opinión del evaluador: el programa falla o no compila. <strong>CodeAudit-AI</strong> utiliza el módulo nativo <code>ast</code> (Abstract Syntax Tree) de Python para construir el árbol sintáctico del código en memoria sin ejecutarlo.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                <!-- Error 1 -->
+                <div class="academic-card p-5">
+                    <span class="badge-tag badge-critical mb-2">Error Crítico</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">SyntaxError (Fallo Gramatical)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-2">
+                        Ocurre cuando la gramática no cumple la especificación formal del lenguaje (ej.: falta de delimitador de bloque <code class="bg-slate-100 px-1">:</code> en <code class="bg-slate-100 px-1">if</code>, <code class="bg-slate-100 px-1">for</code> o <code class="bg-slate-100 px-1">def</code>, paréntesis sin cerrar o indentaciones inconsistentes).
+                    </p>
+                    <div class="bg-slate-900 text-red-300 p-2 rounded text-[11px] font-mono">
+                        Regla AST: E999 / ParseError — Detiene la ejecución en tiempo de parseo.
+                    </div>
+                </div>
+
+                <!-- Error 2 -->
+                <div class="academic-card p-5">
+                    <span class="badge-tag badge-critical mb-2">Error Crítico</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">NameError (Variables y Scopes)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-2">
+                        Alucinación típica de IA: el modelo llama a una función o variable sin haberla inicializado en el scope local o global, o utiliza módulos estándar (<code class="bg-slate-100 px-1">os.getenv</code>, <code class="bg-slate-100 px-1">json.dumps</code>, <code class="bg-slate-100 px-1">sys.exit</code>) omitiendo la sentencia <code class="bg-slate-100 px-1">import</code> correspondiente.
+                    </p>
+                    <div class="bg-slate-900 text-red-300 p-2 rounded text-[11px] font-mono">
+                        Regla AST / Pyflakes: F821 Undefined Name — Falla instantánea al invocarse.
+                    </div>
+                </div>
+
+                <!-- Error 3 -->
+                <div class="academic-card p-5">
+                    <span class="badge-tag badge-critical mb-2">Error Crítico</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">ZeroDivisionError (Operación No Válida)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-2">
+                        División matemática entre el literal cero o denominadores que evalúan a cero sin una cláusula condicional previa de salvaguarda. Provoca parada abrupta del hilo de ejecución.
+                    </p>
+                    <div class="bg-slate-900 text-red-300 p-2 rounded text-[11px] font-mono">
+                        Regla AST: ZERO_DIV — Falla por excepción aritmética no controlada.
+                    </div>
+                </div>
+
+                <!-- Error 4 -->
+                <div class="academic-card p-5">
+                    <span class="badge-tag badge-warning mb-2">Advertencia</span>
+                    <h3 class="font-bold text-slate-900 text-sm mb-1">Imports No Utilizados (F401)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-2">
+                        Módulos importados al inicio del archivo que nunca son referenciados en ninguna función. Añaden peso innecesario al inicio del programa y ensucian el espacio de nombres.
+                    </p>
+                    <div class="bg-slate-900 text-amber-300 p-2 rounded text-[11px] font-mono">
+                        Regla Ruff: F401 Module imported but unused — Deuda técnica menor.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Por qué AST es seguro -->
+            <div class="callout-info mb-6">
+                <h4 class="font-bold text-xs uppercase tracking-wider text-blue-900 mb-1">¿Por qué analizar mediante AST es 100% seguro?</h4>
+                <p class="text-xs text-blue-800 leading-relaxed">
+                    Muchas herramientas cometen el grave error de importar el código sospechoso con <code class="bg-white px-1">__import__()</code> para probarlo. Si el código auditado contiene comandos maliciosos (como borrado de archivos o llamadas a la red), la máquina del evaluador queda comprometida. <strong>CodeAudit-AI nunca ejecuta el código</strong>: lo convierte en un árbol sintáctico pasivo mediante <code class="bg-white px-1">ast.parse()</code>, inspeccionando su estructura sin invocar ninguna instrucción.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: PILAR 3 - MALAS PRÁCTICAS Y SEGURIDAD -->
+        <section id="pilar3-malas-practicas" class="mb-16">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4 flex items-center">
+                <span class="text-blue-600 mr-3">03.</span> Pilar 3: Malas Prácticas de Programación y Seguridad
+            </h2>
+            <p class="text-slate-700 text-base leading-relaxed mb-6">
+                Un programa puede compilar sin errores sintácticos y aun así ser una trampa de mantenimiento o una puerta trasera de seguridad. <strong>CodeAudit-AI</strong> audita cuatro dimensiones fundamentales de ingeniería de software:
+            </p>
+
+            <div class="space-y-6 mb-8">
+                <!-- Práctica 1: Complejidad Ciclomática -->
+                <div class="academic-card p-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">1. Complejidad Ciclomática de Thomas McCabe (1976)</h3>
+                        <span class="badge-tag bg-blue-100 text-blue-800">Métrica Formal</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Mide la cantidad de caminos lógicos linealmente independientes a través del código fuente de una función. Se calcula contando los nodos de decisión (<code class="bg-slate-100 px-1">if</code>, <code class="bg-slate-100 px-1">elif</code>, <code class="bg-slate-100 px-1">for</code>, <code class="bg-slate-100 px-1">while</code>, <code class="bg-slate-100 px-1">except</code>, operadores lógicos <code class="bg-slate-100 px-1">and</code> / <code class="bg-slate-100 px-1">or</code>):
+                    </p>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-center font-serif text-sm mb-3">
+                        $$M = E - N + 2P \quad \text{o simplemente} \quad M = 1 + \sum (\text{puntos de decisión})$$
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 text-center text-xs">
+                        <div class="p-2 bg-emerald-50 rounded border border-emerald-200">
+                            <span class="font-bold text-emerald-800 block">1 a 7</span>
+                            <span class="text-[11px] text-emerald-700">Código simple y testeable</span>
+                        </div>
+                        <div class="p-2 bg-amber-50 rounded border border-amber-200">
+                            <span class="font-bold text-amber-800 block">8 a 12</span>
+                            <span class="text-[11px] text-amber-700">Moderadamente complejo</span>
+                        </div>
+                        <div class="p-2 bg-red-50 rounded border border-red-200">
+                            <span class="font-bold text-red-800 block">> 12</span>
+                            <span class="text-[11px] text-red-700">Riesgo crítico / Refactorizar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Práctica 2: Anti-patrón Flecha -->
+                <div class="academic-card p-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">2. Anti-patrón de Flecha (Arrow Anti-Pattern / Deep Nesting)</h3>
+                        <span class="badge-tag bg-yellow-100 text-yellow-800">Mantenibilidad</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        Ocurre cuando el código acumula más de 3 niveles consecutivos de sangría condicional. El código toma forma de flecha horizontal hacia la derecha (<code class="font-mono text-slate-800">> > ></code>), obligando al programador a mantener en mente múltiples contextos booleanos simultáneos.
+                    </p>
+                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-700">
+                        <strong class="text-blue-700">Solución técnica:</strong> Aplicar <em>Cláusulas de Guarda (Early Returns)</em>. Si una condición no se cumple, salir de inmediato con <code class="bg-white px-1">return None</code> o <code class="bg-white px-1">raise</code>, aplanando la función a un único nivel de indentación.
+                    </div>
+                </div>
+
+                <!-- Práctica 3: Seguridad Crítica -->
+                <div class="academic-card p-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">3. Vulnerabilidades Críticas de Seguridad</h3>
+                        <span class="badge-tag badge-security">CWE Standards</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3">
+                        <div class="p-3 bg-amber-50/50 rounded-lg border border-amber-200">
+                            <span class="font-bold text-xs text-amber-900 block mb-1">CWE-89: Inyección SQL</span>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">
+                                Interpolación de entradas de usuario directamente en consultas mediante <code class="bg-white px-1">f-strings</code>. Permite bypass de autenticación y robo de bases de datos.
+                            </p>
+                        </div>
+                        <div class="p-3 bg-red-50/50 rounded-lg border border-red-200">
+                            <span class="font-bold text-xs text-red-900 block mb-1">CWE-95: Ejecución Arbitraria (eval)</span>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">
+                                Uso de <code class="bg-white px-1">eval()</code> o <code class="bg-white px-1">exec()</code> para procesar cadenas del usuario. Permite Ejecución Remota de Código (RCE).
+                            </p>
+                        </div>
+                        <div class="p-3 bg-purple-50/50 rounded-lg border border-purple-200">
+                            <span class="font-bold text-xs text-purple-900 block mb-1">CWE-798: Secretos Expuestos</span>
+                            <p class="text-[11px] text-slate-600 leading-relaxed">
+                                Tokens, API keys o contraseñas embebidas en el código fuente. CodeAudit-AI los detecta y <strong>enmascara con asteriscos (***)</strong> en el reporte para proteger la confidencialidad.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Práctica 4: Bare Except -->
+                <div class="academic-card p-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">4. Captura Genérica Peligrosa (Bare Except)</h3>
+                        <span class="badge-tag bg-slate-100 text-slate-800">Confiabilidad</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Un bloque <code class="bg-slate-100 px-1 font-mono text-red-600">except:</code> sin especificar clase de excepción intercepta silenciosamente señales del sistema como <code class="bg-slate-100 px-1">KeyboardInterrupt</code> (Ctrl+C en terminal) y <code class="bg-slate-100 px-1">SystemExit</code>, impidiendo matar procesos colgados. Se debe capturar siempre excepciones específicas (ej: <code class="bg-slate-100 px-1">except ValueError:</code>) o al menos <code class="bg-slate-100 px-1">except Exception:</code>.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- SECCIÓN 4: ARQUITECTURA -->
+        <!-- SECCIÓN 4: ARQUITECTURA DEL SISTEMA -->
         <section id="arquitectura" class="mb-16">
             <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4 flex items-center">
-                <span class="text-blue-600 mr-3">04.</span> Estructura del sistema
+                <span class="text-blue-600 mr-3">04.</span> Arquitectura del Sistema CodeAudit-AI
             </h2>
             <p class="text-slate-700 text-base leading-relaxed mb-6">
-                La arquitectura del proyecto está pensada para ser modular y clara, separando la interfaz de usuario de los motores de auditoría:
+                CodeAudit-AI fue concebido bajo un patrón de <strong>arquitectura por capas desacopladas</strong> para garantizar independencia de tecnologías, facilidad de pruebas y seguridad en la carga de archivos:
             </p>
 
-            <!-- Diagrama visual simplificado -->
+            <!-- Diagrama visual completo -->
             <div class="diagram-box mb-8">
-                <div class="text-xs font-mono uppercase text-slate-400 font-bold mb-4 tracking-wider">Flujo de datos de CodeAudit-AI</div>
+                <div class="text-xs font-mono uppercase text-slate-400 font-bold mb-4 tracking-wider">Flujo de Arquitectura y Componentes</div>
                 
                 <div class="flex flex-col space-y-4">
-                    <!-- Nivel 1: Frontend -->
+                    <!-- Capa 1: Frontend -->
                     <div class="bg-white p-4 rounded-lg border border-slate-300 shadow-sm flex flex-col sm:flex-row items-center justify-between">
                         <div class="flex items-center space-x-3 mb-2 sm:mb-0">
                             <span class="w-3 h-3 rounded-full bg-blue-500"></span>
-                            <span class="font-bold text-sm text-slate-800">1. Interfaz de usuario</span>
+                            <div>
+                                <span class="font-bold text-sm text-slate-800 block">Capa de Presentación (Frontend)</span>
+                                <span class="text-xs text-slate-500">React 19 + Monaco Editor + Tailwind CSS + Recharts + jsPDF</span>
+                            </div>
                         </div>
-                        <div class="text-xs font-mono text-slate-600">
-                            Editor de código + Selector de casos + Dashboard de métricas
-                        </div>
+                        <span class="badge-tag bg-blue-50 text-blue-700 border border-blue-200">Puerto 5173</span>
                     </div>
 
-                    <div class="text-center text-slate-400 font-mono text-xs">▼ Envío del código a analizar</div>
+                    <div class="text-center text-slate-400 font-mono text-xs">▼ HTTP / REST (Pydantic v2 JSON con validación estricta de esquemas)</div>
 
-                    <!-- Nivel 2: Motores -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <!-- Capa 2: Gateway REST -->
+                    <div class="bg-white p-4 rounded-lg border border-slate-300 shadow-sm flex flex-col sm:flex-row items-center justify-between">
+                        <div class="flex items-center space-x-3 mb-2 sm:mb-0">
+                            <span class="w-3 h-3 rounded-full bg-indigo-500"></span>
+                            <div>
+                                <span class="font-bold text-sm text-slate-800 block">Gateway & Orquestador (FastAPI REST)</span>
+                                <span class="text-xs text-slate-500">Sanitización de rutas ZIP (Anti Zip Slip) y descarte de binarios</span>
+                            </div>
+                        </div>
+                        <span class="badge-tag bg-indigo-50 text-indigo-700 border border-indigo-200">Puerto 8000</span>
+                    </div>
+
+                    <div class="text-center text-slate-400 font-mono text-xs">▼ Despacho Paralelo a Motores Especializados</div>
+
+                    <!-- Capa 3: Motores de Análisis -->
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                         <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-lg text-center">
-                            <div class="font-bold text-xs text-emerald-900 mb-1">Árbol Sintáctico (AST)</div>
-                            <div class="text-[11px] text-emerald-700">Errores de sintaxis y variables no definidas</div>
+                            <span class="font-bold text-xs text-emerald-900 block mb-1">Python AST</span>
+                            <span class="text-[11px] text-emerald-700 block">SyntaxError, Scopes, NameError, ZeroDiv</span>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 p-3 rounded-lg text-center">
+                            <span class="font-bold text-xs text-blue-900 block mb-1">Ruff Linter</span>
+                            <span class="text-[11px] text-blue-700 block">Pyflakes, Bugbear, PEP8 en Rust subproceso</span>
                         </div>
                         <div class="bg-amber-50 border border-amber-200 p-3 rounded-lg text-center">
-                            <div class="font-bold text-xs text-amber-900 mb-1">Reglas de Calidad</div>
-                            <div class="text-[11px] text-amber-700">Complejidad McCabe, anidamiento y SQLi</div>
+                            <span class="font-bold text-xs text-amber-900 block mb-1">Reglas de Calidad</span>
+                            <span class="text-[11px] text-amber-700 block">McCabe, Arrow Antipattern, DRY, SQLi</span>
                         </div>
                         <div class="bg-purple-50 border border-purple-200 p-3 rounded-lg text-center">
-                            <div class="font-bold text-xs text-purple-900 mb-1">Módulo Heurístico</div>
-                            <div class="text-[11px] text-purple-700">Marcadores de estilo y estimación de IA</div>
+                            <span class="font-bold text-xs text-purple-900 block mb-1">Motor Heurístico</span>
+                            <span class="text-[11px] text-purple-700 block">Patrones de IA + Gemini LLM desacoplado</span>
                         </div>
                     </div>
 
-                    <div class="text-center text-slate-400 font-mono text-xs">▼ Consolidación del resultado</div>
+                    <div class="text-center text-slate-400 font-mono text-xs">▼ Consolidación Ponderada de Defectos</div>
 
-                    <!-- Nivel 3: Reporte -->
+                    <!-- Capa 4: Reporte -->
                     <div class="bg-slate-900 text-white p-4 rounded-lg shadow-sm flex flex-col sm:flex-row items-center justify-between">
                         <div class="flex items-center space-x-3 mb-2 sm:mb-0">
-                            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-                            <span class="font-bold text-sm text-white">Resultado de la auditoría</span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <div>
+                                <span class="font-bold text-sm text-white block">Modelo de Auditoría Consolidado</span>
+                                <span class="text-xs text-slate-400">Índice 0-100 + Matriz de Hallazgos + Generador PDF formal con jsPDF</span>
+                            </div>
                         </div>
-                        <div class="text-xs font-mono text-slate-300">
-                            Índice de Calidad (0 a 100) + Lista de hallazgos con línea y solución
-                        </div>
+                        <span class="badge-tag bg-emerald-900 text-emerald-200 border border-emerald-700">AuditReportModel</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SECCIÓN 5: MÉTRICAS Y FÓRMULA -->
+        <!-- SECCIÓN 5: FÓRMULA DEL ÍNDICE DE CALIDAD -->
         <section id="formula" class="mb-16">
             <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4 flex items-center">
-                <span class="text-blue-600 mr-3">05.</span> Cómo calculamos la calidad: Densidad de defectos
+                <span class="text-blue-600 mr-3">05.</span> Metodología: Fórmula Ponderada de Calidad
             </h2>
             <p class="text-slate-700 text-base leading-relaxed mb-4">
-                Si calificáramos el código restando puntos fijos por cada detalle, un archivo grande de 500 líneas saldría con nota cero aunque esté muy bien escrito. Para que la evaluación sea justa, calculamos el puntaje según la <strong>densidad de faltas por cada 50 líneas de código</strong>:
+                Uno de los problemas más comunes en linters convencionales es que penalizan con puntos fijos sin considerar la extensión del archivo, castigando injustamente a proyectos grandes. En <strong>CodeAudit-AI</strong> aplicamos una fórmula de densidad normalizada por cada 50 líneas efectivas:
             </p>
 
-            <!-- Bloque de Fórmula -->
+            <!-- Bloque de Ecuación KaTeX -->
             <div class="academic-card p-6 text-center my-6 bg-gradient-to-r from-slate-50 to-blue-50/40">
-                <div class="text-xs font-mono uppercase text-slate-400 font-bold mb-2 tracking-wider">Fórmula del Índice de Calidad</div>
+                <div class="text-xs font-mono uppercase text-slate-400 font-bold mb-2 tracking-wider">Ecuación del Índice de Calidad (0 a 100)</div>
                 <div class="text-xl sm:text-2xl font-serif py-3 text-slate-900">
                     $$\text{Índice} = \max\left(0, 100 - \frac{\text{Puntos de Penalización}}{\max(50, \text{Líneas}) / 50}\right)$$
                 </div>
                 <div class="text-xs text-slate-500 mt-2">
-                    Garantiza un puntaje entre 0 y 100 ponderado por el tamaño real del código.
+                    Garantiza un score equitativo e independiente del volumen del repositorio.
                 </div>
             </div>
 
-            <!-- Tabla de penalizaciones -->
+            <!-- Tabla de penalizaciones formales -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                 <div class="border border-red-200 bg-red-50/50 p-4 rounded-xl text-center">
-                    <span class="text-xs font-bold uppercase text-red-600 block mb-1">Error real</span>
-                    <span class="text-2xl font-extrabold text-red-800">-15 pts</span>
-                    <span class="text-xs text-slate-500 block mt-1">Sintaxis o variable no declarada</span>
+                    <span class="text-xs font-bold uppercase text-red-600 block mb-1">Error Confirmado</span>
+                    <span class="text-2xl font-extrabold text-red-800">15 pts</span>
+                    <span class="text-xs text-slate-500 block mt-1">SyntaxError, NameError, ZeroDiv</span>
                 </div>
                 <div class="border border-amber-200 bg-amber-50/50 p-4 rounded-xl text-center">
-                    <span class="text-xs font-bold uppercase text-amber-600 block mb-1">Riesgo de seguridad</span>
-                    <span class="text-2xl font-extrabold text-amber-800">-12 pts</span>
-                    <span class="text-xs text-slate-500 block mt-1">Inyección SQL, eval, clave secreta</span>
+                    <span class="text-xs font-bold uppercase text-amber-600 block mb-1">Riesgo de Seguridad</span>
+                    <span class="text-2xl font-extrabold text-amber-800">12 pts</span>
+                    <span class="text-xs text-slate-500 block mt-1">SQLi, eval(), API Keys expuestas</span>
                 </div>
                 <div class="border border-yellow-200 bg-yellow-50/50 p-4 rounded-xl text-center">
-                    <span class="text-xs font-bold uppercase text-yellow-700 block mb-1">Mala práctica alta</span>
-                    <span class="text-2xl font-extrabold text-yellow-800">-5 pts</span>
-                    <span class="text-xs text-slate-500 block mt-1">Complejidad McCabe > 7, anidamiento</span>
+                    <span class="text-xs font-bold uppercase text-yellow-700 block mb-1">Mala Práctica Media</span>
+                    <span class="text-2xl font-extrabold text-yellow-800">5 pts</span>
+                    <span class="text-xs text-slate-500 block mt-1">McCabe > 7, Arrow Pattern</span>
                 </div>
                 <div class="border border-slate-200 bg-slate-50 p-4 rounded-xl text-center">
-                    <span class="text-xs font-bold uppercase text-slate-600 block mb-1">Aviso menor</span>
-                    <span class="text-2xl font-extrabold text-slate-800">-2 pts</span>
-                    <span class="text-xs text-slate-500 block mt-1">Librería importada sin usar</span>
+                    <span class="text-xs font-bold uppercase text-slate-600 block mb-1">Aviso Menor</span>
+                    <span class="text-2xl font-extrabold text-slate-800">2 pts</span>
+                    <span class="text-xs text-slate-500 block mt-1">Imports no usados, docstrings</span>
                 </div>
             </div>
 
-            <p class="text-xs text-slate-500 italic text-center">
-                *Nota: La estimación de si fue escrito por IA es un dato informativo de contexto; no resta puntos al puntaje técnico del código.
-            </p>
+            <div class="callout-info mb-6">
+                <h4 class="font-bold text-xs uppercase tracking-wider text-blue-900 mb-1">Aislamiento de la Métrica de IA</h4>
+                <p class="text-xs text-blue-800 leading-relaxed">
+                    Si un código fue escrito por una IA pero es impecable, seguro y tiene complejidad baja, recibirá una calificación cercana a 100 puntos. De igual modo, si un desarrollador humano redacta código vulnerable con SQL Injection y sin imports, recibirá una calificación baja. <strong>La calidad técnica se evalúa sobre los hechos del código, no sobre quién digitó las teclas.</strong>
+                </p>
+            </div>
         </section>
 
-        <!-- SECCIÓN 6: SIMULADOR INTERACTIVO -->
+        <!-- SECCIÓN 6: MATRIZ DE PRUEBAS QA -->
+        <section id="pruebas-qa" class="mb-16">
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4 flex items-center">
+                <span class="text-blue-600 mr-3">06.</span> Matriz de Pruebas Unitarias y Resultados Empíricos
+            </h2>
+            <p class="text-slate-700 text-base leading-relaxed mb-4">
+                El sistema fue validado mediante una suite completa de pruebas unitarias automatizadas con <code>pytest</code>, obteniendo un resultado de <strong>100% de pruebas aprobadas (10/10)</strong>:
+            </p>
+
+            <div class="overflow-x-auto mb-8 academic-card">
+                <table class="w-full text-left formal-table text-xs">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Caso de Prueba</th>
+                            <th>Entrada de Código</th>
+                            <th>Regla / Resultado Esperado</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-mono font-bold text-slate-900">UT-01</td>
+                            <td>Error de Sintaxis AST</td>
+                            <td><code class="text-slate-700">def test(: pass</code></td>
+                            <td>Regla <code class="text-red-600">E999</code> confirmada en línea 1 (Severidad Crítica)</td>
+                            <td><span class="badge-tag bg-emerald-100 text-emerald-800">Aprobado</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-mono font-bold text-slate-900">UT-02</td>
+                            <td>Variable No Definida</td>
+                            <td>Uso de símbolo <code class="text-slate-700">subtotal</code> no asignado</td>
+                            <td>Regla <code class="text-red-600">F821</code> (NameError) detectada</td>
+                            <td><span class="badge-tag bg-emerald-100 text-emerald-800">Aprobado</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-mono font-bold text-slate-900">UT-03</td>
+                            <td>División por Cero</td>
+                            <td><code class="text-slate-700">x = 100 / 0</code></td>
+                            <td>Regla <code class="text-red-600">ZERO_DIV</code> confirmada (Severidad Alta)</td>
+                            <td><span class="badge-tag bg-emerald-100 text-emerald-800">Aprobado</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-mono font-bold text-slate-900">UT-04</td>
+                            <td>Linter de Imports</td>
+                            <td><code class="text-slate-700">import math</code> sin invocar</td>
+                            <td>Regla <code class="text-amber-600">F401</code> detectada</td>
+                            <td><span class="badge-tag bg-emerald-100 text-emerald-800">Aprobado</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-mono font-bold text-slate-900">UT-05</td>
+                            <td>Credenciales Expuestas</td>
+                            <td><code class="text-slate-700">AWS_SECRET = "AKIA..."</code></td>
+                            <td>Regla <code class="text-amber-600">SEC-001</code> con enmascaramiento <code class="text-slate-700">***</code></td>
+                            <td><span class="badge-tag bg-emerald-100 text-emerald-800">Aprobado</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-mono font-bold text-slate-900">UT-06</td>
+                            <td>Llamada Insegura eval()</td>
+                            <td><code class="text-slate-700">eval(user_input)</code></td>
+                            <td>Regla <code class="text-amber-600">SEC-002</code> severidad Alta (RCE)</td>
+                            <td><span class="badge-tag bg-emerald-100 text-emerald-800">Aprobado</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-mono font-bold text-slate-900">UT-07</td>
+                            <td>Inyección SQL</td>
+                            <td><code class="text-slate-700">f"SELECT * FROM u WHERE id='{id}'"</code></td>
+                            <td>Regla <code class="text-amber-600">SEC-003</code> (CWE-89)</td>
+                            <td><span class="badge-tag bg-emerald-100 text-emerald-800">Aprobado</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-mono font-bold text-slate-900">UT-08</td>
+                            <td>Heurística IA (Código LLM)</td>
+                            <td>Docstrings + Step comments + Tipado</td>
+                            <td>Score heurístico > 65% (Indicios altos de IA)</td>
+                            <td><span class="badge-tag bg-emerald-100 text-emerald-800">Aprobado</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-mono font-bold text-slate-900">UT-09</td>
+                            <td>Heurística IA (Humano)</td>
+                            <td>Marcadores <code class="text-slate-700"># TODO: fix this hack</code></td>
+                            <td>Reducción de score por marcadores informales</td>
+                            <td><span class="badge-tag bg-emerald-100 text-emerald-800">Aprobado</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-mono font-bold text-slate-900">UT-10</td>
+                            <td>Fórmula Índice de Calidad</td>
+                            <td>Código limpio vs Código defectuoso</td>
+                            <td>Score 100.0 (limpio) vs 62.5 (defectuoso)</td>
+                            <td><span class="badge-tag bg-emerald-100 text-emerald-800">Aprobado</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 7: SIMULADOR INTERACTIVO -->
         <section id="playground" class="mb-16">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4">
                 <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight flex items-center">
-                    <span class="text-blue-600 mr-3">06.</span> Pruébalo en vivo
+                    <span class="text-blue-600 mr-3">07.</span> Pruébalo en vivo: Demostración Interactiva
                 </h2>
                 <span class="badge-tag bg-emerald-100 text-emerald-800 border border-emerald-300 mt-2 sm:mt-0">
-                    Simulador interactivo
+                    Motor JS Activo en Navegador
                 </span>
             </div>
             
             <p class="text-slate-700 text-base leading-relaxed mb-6">
-                Selecciona uno de los ejemplos o escribe tu propio código para ver cómo reacciona el auditor:
+                Prueba el motor de auditoría en tiempo real. Selecciona cualquiera de los casos académicos preconfigurados o edita el código Python directamente para ver el diagnóstico instantáneo:
             </p>
 
             <!-- Contenedor del Playground -->
@@ -349,11 +616,11 @@
                 <!-- Selector de Casos -->
                 <div class="p-4 bg-slate-100 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div class="flex items-center space-x-2">
-                        <label for="case-select" class="text-xs font-bold uppercase tracking-wider text-slate-600">Ejemplo:</label>
+                        <label for="case-select" class="text-xs font-bold uppercase tracking-wider text-slate-600">Seleccionar Caso:</label>
                         <select id="case-select" class="text-xs font-medium bg-white border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-800">
-                            <option value="ia_bad_practices">Caso 1: Código típico de IA (con malas prácticas y riesgos)</option>
-                            <option value="clean_code">Caso 2: Código refactorizado y limpio</option>
-                            <option value="critical_errors">Caso 3: Código con errores de sintaxis y división por cero</option>
+                            <option value="ia_bad_practices">Caso 1: Código de IA (Indicios, SQLi, eval y anidamiento)</option>
+                            <option value="clean_code">Caso 2: Código Limpio y Refactorizado (Early returns y seguro)</option>
+                            <option value="critical_errors">Caso 3: Código con Errores de Sintaxis y División por Cero</option>
                         </select>
                     </div>
 
@@ -362,13 +629,13 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
-                        <span>Analizar código</span>
+                        <span>Re-analizar código</span>
                     </button>
                 </div>
 
                 <!-- Descripción del Caso Seleccionado -->
                 <div class="px-4 py-2.5 bg-blue-50/50 border-b border-blue-100 text-xs text-blue-900 flex items-center">
-                    <span class="font-bold mr-2">Detalle:</span>
+                    <span class="font-bold mr-2">Contexto del caso:</span>
                     <span id="case-description" class="truncate">Código con docstrings extensos y tipado impecable pero con fallos de seguridad y módulos sin importar.</span>
                 </div>
 
@@ -377,8 +644,8 @@
                     <!-- Editor de Código -->
                     <div class="lg:col-span-7 bg-slate-900 flex flex-col border-b lg:border-b-0 lg:border-r border-slate-700">
                         <div class="bg-slate-800 px-4 py-2 text-xs font-mono text-slate-400 flex items-center justify-between border-b border-slate-700">
-                            <span>código_a_revisar.py</span>
-                            <span>Puedes editarlo directamente</span>
+                            <span>código_fuente_prueba.py</span>
+                            <span>Editable directamente</span>
                         </div>
                         <textarea id="code-input-area" spellcheck="false" class="w-full flex-1 bg-slate-900 text-slate-100 p-4 font-mono text-xs focus:outline-none leading-relaxed resize-none"></textarea>
                     </div>
@@ -389,14 +656,14 @@
                         <!-- Tarjeta de Puntuación General -->
                         <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
                             <div class="flex items-center justify-between mb-2">
-                                <span class="text-xs font-bold uppercase text-slate-500">Índice de Calidad</span>
+                                <span class="text-xs font-bold uppercase text-slate-500">Índice de Calidad (0-100)</span>
                                 <span id="res-quality-score" class="text-3xl font-extrabold text-slate-900">--</span>
                             </div>
                             <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-1">
                                 <div id="score-progress-bar" class="h-full bg-blue-600 rounded-full w-0 transition-all duration-500"></div>
                             </div>
                             <div class="flex justify-between text-[10px] text-slate-400 font-mono">
-                                <span>0 (Crítico)</span>
+                                <span>0 (Inaceptable)</span>
                                 <span>50 (Deuda Alta)</span>
                                 <span>100 (Excelente)</span>
                             </div>
@@ -405,10 +672,10 @@
                         <!-- Indicador de IA -->
                         <div class="p-4 rounded-xl border border-purple-200 bg-purple-50/50">
                             <div class="flex items-center justify-between mb-1">
-                                <span class="text-xs font-bold uppercase text-purple-900">Estimación de IA</span>
+                                <span class="text-xs font-bold uppercase text-purple-900">Probabilidad de Autoría IA</span>
                                 <span id="res-ai-confidence" class="font-bold text-sm text-purple-700 font-mono">--%</span>
                             </div>
-                            <p id="res-ai-classification" class="text-xs text-purple-900 font-medium mb-3">Revisando marcadores de estilo...</p>
+                            <p id="res-ai-classification" class="text-xs text-purple-900 font-medium mb-3">Evaluando patrones...</p>
                             <ul id="res-ai-reasons" class="space-y-1.5"></ul>
                         </div>
 
@@ -435,7 +702,7 @@
                         <!-- Hallazgos Detallados -->
                         <div>
                             <div class="flex items-center justify-between mb-3">
-                                <span class="text-xs font-bold uppercase text-slate-600">Hallazgos encontrados</span>
+                                <span class="text-xs font-bold uppercase text-slate-600">Hallazgos y Recomendaciones</span>
                                 <span id="findings-count-badge" class="badge-tag bg-slate-200 text-slate-700">0 detectados</span>
                             </div>
                             <div id="findings-list-container" class="space-y-3">
@@ -448,96 +715,72 @@
             </div>
         </section>
 
-        <!-- SECCIÓN 7: COMPARATIVA ANTES Y DESPUÉS -->
+        <!-- SECCIÓN 8: BANCO DE PREGUNTAS Y RESPUESTAS (EVALUACIÓN DOCENTE) -->
         <section class="mb-16">
             <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4 flex items-center">
-                <span class="text-blue-600 mr-3">07.</span> Caso real: Cómo corregir las malas prácticas
+                <span class="text-blue-600 mr-3">08.</span> Preguntas Frecuentes de Evaluación Docente
             </h2>
-            <p class="text-slate-700 text-base leading-relaxed mb-6">
-                Un ejemplo común generado por IA que combina anidamiento innecesario con inyección SQL, comparado con la versión corregida:
-            </p>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Antes -->
-                <div class="code-window">
-                    <div class="code-window-header">
-                        <div class="flex items-center space-x-1.5">
-                            <span class="code-dot bg-red-500"></span>
-                            <span class="code-dot bg-yellow-500"></span>
-                            <span class="code-dot bg-green-500"></span>
-                        </div>
-                        <span class="text-xs font-mono text-red-400">Antes: Malas prácticas y SQL vulnerable</span>
-                    </div>
-                    <pre class="p-4 text-xs font-mono overflow-x-auto text-slate-300"><code><span class="text-purple-400">def</span> <span class="text-blue-400">buscar_registro</span>(request):
-    <span class="text-slate-500"># Anidamiento en flecha y consulta insegura</span>
-    <span class="text-purple-400">if</span> request.usuario:
-        <span class="text-purple-400">if</span> request.usuario.activo:
-            id_val = request.GET.get(<span class="text-emerald-300">"id"</span>)
-            <span class="text-slate-500"># Inyección SQL por formateo directo</span>
-            query = <span class="text-emerald-300">f"SELECT * FROM t WHERE id='{id_val}'"</span>
-            <span class="text-purple-400">return</span> db.execute(query)
-    <span class="text-purple-400">return</span> <span class="text-orange-400">None</span></code></pre>
+            <div class="space-y-4">
+                <div class="academic-card p-5">
+                    <h3 class="font-bold text-slate-900 text-sm mb-2 text-blue-700">P1: ¿Por qué no basar la auditoría puramente en un modelo LLM?</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>R:</strong> Porque los LLMs son probabilísticos y pueden alucinar respuestas, además de requerir conexión a internet y generar costos recurrentes de API. CodeAudit-AI adopta un diseño híbrido y soberano: el núcleo estático (AST y linters) es determinista, gratuito y 100% local; mientras que los LLMs se emplean exclusivamente como enriquecedores explicativos desacoplados.
+                    </p>
                 </div>
 
-                <!-- Después -->
-                <div class="code-window">
-                    <div class="code-window-header">
-                        <div class="flex items-center space-x-1.5">
-                            <span class="code-dot bg-red-500"></span>
-                            <span class="code-dot bg-yellow-500"></span>
-                            <span class="code-dot bg-green-500"></span>
-                        </div>
-                        <span class="text-xs font-mono text-emerald-400">Después: Corregido con salida rápida</span>
-                    </div>
-                    <pre class="p-4 text-xs font-mono overflow-x-auto text-slate-300"><code><span class="text-purple-400">def</span> <span class="text-blue-400">buscar_registro</span>(request):
-    <span class="text-slate-500"># Salida rápida: el código no se anida</span>
-    <span class="text-purple-400">if</span> <span class="text-purple-400">not</span> (request.usuario <span class="text-purple-400">and</span> request.usuario.activo):
-        <span class="text-purple-400">return</span> <span class="text-orange-400">None</span>
-        
-    id_val = request.GET.get(<span class="text-emerald-300">"id"</span>)
-    <span class="text-slate-500"># Seguro: Consulta con parámetros</span>
-    query = <span class="text-emerald-300">"SELECT * FROM t WHERE id = %s"</span>
-    <span class="text-purple-400">return</span> db.execute(query, (id_val,))</code></pre>
+                <div class="academic-card p-5">
+                    <h3 class="font-bold text-slate-900 text-sm mb-2 text-blue-700">P2: ¿Cómo evitan que un atacante ejecute código dañino al subirlo al sistema?</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>R:</strong> El código auditado nunca es ejecutado ni cargado mediante <code class="bg-slate-100 px-1">import</code>. Se procesa estrictamente como una estructura de datos abstracta mediante <code class="bg-slate-100 px-1">ast.parse()</code>. Además, la carga de proyectos comprimidos valida que ninguna ruta contenga caracteres de escape de directorio (<code class="bg-slate-100 px-1">../</code>), neutralizando ataques de tipo <em>Zip Slip</em>.
+                    </p>
+                </div>
+
+                <div class="academic-card p-5">
+                    <h3 class="font-bold text-slate-900 text-sm mb-2 text-blue-700">P3: ¿Por qué la procedencia de IA no descuenta puntos al Índice de Calidad?</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>R:</strong> Porque la procedencia no determina la validez técnica. Penalizar el código por sospechas de IA introduce sesgos metodológicos y perjudica a programadores que documentan exhaustivamente. La calificación técnica debe fundamentarse únicamente en la presencia o ausencia de errores y vulnerabilidades comprobables.
+                    </p>
                 </div>
             </div>
         </section>
 
-        <!-- SECCIÓN 8: CONCLUSIONES -->
+        <!-- SECCIÓN 9: CONCLUSIONES -->
         <section class="mb-16">
             <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-4 flex items-center">
-                <span class="text-blue-600 mr-3">08.</span> Conclusiones
+                <span class="text-blue-600 mr-3">09.</span> Conclusiones de la Investigación
             </h2>
             <div class="space-y-4 text-slate-700 text-base leading-relaxed">
                 <p>
-                    <strong>1. La IA ayuda a escribir más rápido, no a pensar la arquitectura:</strong> Los asistentes de código son útiles para acelerar tareas repetitivas, pero no reemplazan la revisión de diseño, manejo de errores y validación de seguridad.
+                    <strong>1. Complementariedad entre IA y Rigor Estático:</strong> La inteligencia artificial generativa es una herramienta de aceleración valiosa, pero carece de un compilador interno que valide ámbitos de variables o cumplimiento de estándares de seguridad durante su generación.
                 </p>
                 <p>
-                    <strong>2. Importancia de la evidencia comprobable:</strong> No basta con suponer si un código tiene problemas; herramientas como CodeAudit-AI demuestran dónde está el error, qué regla incumple y cómo solucionarlo con datos técnicos concretos.
+                    <strong>2. Separación de conceptos:</strong> En auditoría de software, las preguntas deben responderse según su naturaleza: la autoría se estima mediante heurísticas estilísticas; mientras que los errores y las malas prácticas se demuestran con reglas formales y árboles sintácticos.
                 </p>
                 <p>
-                    <strong>3. Menos dependencia de la nube:</strong> Realizar revisiones estáticas de forma local permite evaluar proyectos sin comprometer credenciales ni código privado de empresas o universidades.
+                    <strong>3. Soberanía y Privacidad:</strong> La implementación de CodeAudit-AI demuestra que es perfectamente viable construir herramientas académicas y empresariales de alto rendimiento sin ceder el código a plataformas cerradas de terceros.
                 </p>
             </div>
         </section>
 
-        <!-- SECCIÓN 9: REFERENCIAS -->
+        <!-- SECCIÓN 10: REFERENCIAS BIBLIOGRÁFICAS -->
         <section class="mb-16 border-t border-slate-200 pt-8">
             <h2 class="text-xl font-bold text-slate-900 tracking-tight mb-4 uppercase text-xs tracking-wider text-slate-400">
-                Referencias
+                Referencias Bibliográficas
             </h2>
             <ol class="list-decimal list-inside space-y-2 text-xs text-slate-600 leading-relaxed font-mono">
-                <li>McCabe, T. J. (1976). <em>A Complexity Measure</em>. IEEE Transactions on Software Engineering.</li>
-                <li>Python Software Foundation. <em>The ast Module — Abstract Syntax Trees</em>.</li>
-                <li>Common Weakness Enumeration (CWE). <em>CWE-89: SQL Injection</em> & <em>CWE-95: Eval Injection</em>.</li>
-                <li>Martin, R. C. (2008). <em>Clean Code: A Handbook of Agile Software Craftsmanship</em>.</li>
+                <li>McCabe, T. J. (1976). <em>A Complexity Measure</em>. IEEE Transactions on Software Engineering, SE-2(4), 308–320.</li>
+                <li>Python Software Foundation. (2026). <em>The ast Module — Abstract Syntax Trees</em>. Python Documentation.</li>
+                <li>MITRE Corporation. (2024). <em>Common Weakness Enumeration (CWE-89, CWE-95, CWE-798)</em>. cwe.mitre.org.</li>
+                <li>Astral Software. (2024). <em>Ruff Linter: An extremely fast Python linter written in Rust</em>. astral.sh.</li>
+                <li>Martin, R. C. (2008). <em>Clean Code: A Handbook of Agile Software Craftsmanship</em>. Prentice Hall.</li>
             </ol>
         </section>
 
         <!-- CTA / Repositorio -->
         <div class="academic-card p-8 text-center bg-slate-900 text-white mb-12">
-            <h3 class="text-2xl font-bold mb-2">Repositorio del Proyecto</h3>
+            <h3 class="text-2xl font-bold mb-2">Código Fuente de CodeAudit-AI</h3>
             <p class="text-sm text-slate-300 max-w-xl mx-auto mb-6">
-                Revisa el código fuente completo, el backend en FastAPI y la documentación técnica en GitHub.
+                Repositorio con el backend en FastAPI, frontend en React, suite de pruebas automatizadas y documentación completa.
             </p>
             <div class="flex flex-wrap justify-center gap-4">
                 <a href="https://github.com/gabrielcabanac/codeaudit-ia" target="_blank" rel="noopener noreferrer"
